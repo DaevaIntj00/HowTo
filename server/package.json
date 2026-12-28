@@ -1,0 +1,13 @@
+{
+  "name": "howto-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "سرور سبک HowTo برای اتصال امن به مدل زبانی (بدون وابستگی)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

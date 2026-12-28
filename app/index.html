@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HowTo | نقشه راه یادگیری مهارت‌ها</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--bg:#f5f5dc;--card:#fffdf5;--lime:#d9f93f;--pur:#b9a6ff;--pink:#ffb3d9;--on:#111;--sh:4px 4px 0 var(--ink);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif;line-height:1.7;background-image:radial-gradient(var(--ink) 1px,transparent 1px);background-size:26px 26px;background-position:0 0}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 16px}
+.logo{background:var(--lime);color:var(--on);border:3px solid var(--ink);border-radius:14px;box-shadow:var(--sh);padding:2px 14px;font-weight:900;font-size:24px;cursor:pointer;direction:ltr}
+.btn,.opt{font:inherit;font-weight:700;border:3px solid var(--ink);border-radius:14px;box-shadow:var(--sh);padding:8px 16px;cursor:pointer;background:var(--card);color:var(--ink);transition:transform .08s,box-shadow .08s;text-decoration:none;display:inline-block}
+.btn:hover,.opt:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.p{background:var(--lime);color:var(--on)}.btn.v{background:var(--pur);color:var(--on)}
+.opt.on{background:var(--lime);color:var(--on)}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:16px;margin-bottom:18px}
+.hero{background:var(--pur);color:var(--on);text-align:center;padding:28px 16px}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,6vw,40px);font-weight:900}
+.hero mark{background:var(--lime);padding:0 8px;border:3px solid var(--ink);border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+h2{margin:0 0 10px;font-size:20px;font-weight:900}
+.cat h2 span{display:inline-block;border:3px solid var(--ink);border-radius:12px;padding:0 10px;color:var(--on)}
+.sk{text-align:right;width:100%}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.bar{height:20px;border:3px solid var(--ink);border-radius:12px;background:var(--card);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--lime);transition:width .3s}
+.chip{display:inline-block;font-size:12px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:0 8px;margin-inline-start:4px;color:var(--on);background:var(--lime)}
+.chip.f{background:var(--pink)}.chip.l{background:var(--pur)}
+.ph{display:flex;gap:10px;align-items:center}
+.num{flex:none;width:38px;height:38px;border:3px solid var(--ink);border-radius:50%;background:var(--lime);color:var(--on);display:grid;place-items:center;font-weight:900}
+.res{display:block;border:2px solid var(--ink);border-radius:12px;padding:6px 10px;margin:8px 0;color:var(--ink);text-decoration:none;background:var(--bg)}
+.res:hover{background:var(--lime);color:var(--on)}
+.res small{display:block;opacity:.7;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{font-size:13px;opacity:.8}
+footer{text-align:center;font-size:13px;padding:10px 0 24px}
+/* ---------- چت‌باکس ---------- */
+.chatcard{display:flex;flex-direction:column;gap:10px}
+.chatlog{display:flex;flex-direction:column;gap:10px;max-height:62vh;max-height:62dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px}
+.msg{max-width:88%;padding:10px 14px;border:3px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:var(--sh);font-weight:500;white-space:pre-line}
+.msg.bot{align-self:flex-start;border-bottom-right-radius:4px}
+.msg.me{align-self:flex-end;border-bottom-left-radius:4px;background:var(--pur)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.chips .opt{padding:5px 12px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.fab{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));inset-inline-end:18px;width:62px;height:62px;border-radius:50%;background:var(--lime);border:3px solid var(--ink);box-shadow:var(--sh);font-size:26px;cursor:pointer;z-index:60}
+.fab:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.cback{position:fixed;inset:0;background:rgba(17,17,17,.35);z-index:65;display:none}
+.cback.open{display:block}
+.chatpanel{position:fixed;bottom:0;left:50%;transform:translate(-50%,120%);width:min(440px,100vw);height:min(72vh,600px);height:min(72dvh,600px);background:var(--card);border:3px solid var(--ink);border-bottom:none;border-radius:20px 20px 0 0;box-shadow:-4px -4px 0 var(--ink);z-index:70;display:flex;flex-direction:column;transition:transform .25s}
+.chatpanel.open{transform:translate(-50%,0)}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:3px solid var(--ink);background:var(--lime);font-weight:900}
+.plog{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;gap:10px}
+.pctl{border-top:3px solid var(--ink);padding:10px;display:flex;flex-wrap:wrap;gap:8px;background:var(--bg);padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.addrow{display:flex;gap:6px;align-items:stretch}
+.addrow .res{flex:1;margin:0;min-width:0}
+.add{border:2px solid var(--ink);border-radius:10px;background:var(--lime);font:inherit;font-weight:900;padding:0 10px;cursor:pointer}
+.add:disabled{opacity:.35;cursor:default}
+@media (max-width:600px){
+.wrap{padding:10px}
+.chatcard .chatlog{max-height:54vh;max-height:54dvh}
+.msg{max-width:92%;padding:9px 12px;font-size:14.5px}
+.chips{gap:7px}
+.chips .opt{padding:8px 12px;font-size:13.5px}
+.chatpanel{height:min(80vh,600px);height:min(80dvh,600px)}
+.pctl{padding:8px;gap:6px}
+.pctl .opt{padding:7px 11px;font-size:13px}
+.addrow{flex-direction:column;gap:4px}
+.addrow .add{width:100%;padding:7px}
+.fab{width:56px;height:56px;font-size:22px;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.phead{padding:8px 12px}
+textarea{min-height:64px}
+}
+@media (max-height:500px){
+.chatpanel{height:min(92vh,600px);height:min(92dvh,600px)}
+.chatcard .chatlog{max-height:46vh;max-height:46dvh}
+}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;border-radius:12px;box-shadow:var(--sh);font-size:13px;max-width:88%;display:none;z-index:99;line-height:1.6;word-break:break-all}
+/* ---------- پروفایل، سرفصل، ارزیابی ---------- */
+.aimodewrap{text-align:center;margin:0 0 12px}
+.chip.lv{background:var(--pur)}
+.chip.pv{background:var(--bg)}
+.rdesc{display:block;font-size:12.5px;opacity:.85;margin-top:2px}
+.tlist{margin:6px 0;padding-inline-start:20px}
+.tlist li{margin:3px 0}
+.pbody{border:2px dashed var(--ink);border-radius:14px;padding:10px 12px;margin:10px 0;background:var(--bg)}
+.pbody p{margin:6px 0}
+.assess{border:3px solid var(--ink);border-radius:14px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.crit{display:block;margin:4px 0;font-weight:500}
+textarea,.askrow input{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:8px 10px;background:var(--bg);box-sizing:border-box}
+textarea{width:100%;margin:8px 0;min-height:74px;resize:vertical}
+.askrow{display:flex;gap:6px;width:100%;margin-bottom:8px}
+.askrow input{flex:1;min-width:0}
+.askrow .add{padding:0 14px}
+#aimode{font-size:12px}
+:focus-visible{outline:3px dashed var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo" onclick="home()">HowTo</div><button class="btn" onclick="home()">خانه</button></header>
+<div class="aimodewrap"><span class="chip" id="aimode" style="background:var(--bg)">⏳ بررسی وضعیت هوش مصنوعی…</span></div>
+<main id="app"></main>
+<footer>ساخته‌شده توسط <b>پریا داوری</b> — دانشگاه پیام نور تبریز <button class="btn" style="font-size:12px;padding:2px 10px;margin-inline-start:6px" onclick="about()">درباره پروژه</button> <button class="btn" id="wipebtn" style="display:none;font-size:12px;padding:2px 10px" onclick="wipe()">🗑 حذف اطلاعات من</button></footer>
+</div>
+<button class="fab" id="fab" style="display:none" onclick="openChat()" aria-label="دستیار چت">💬</button>
+<div class="cback" id="cback" onclick="closeChat()"></div>
+<div class="chatpanel" id="chatpanel" role="dialog" aria-label="دستیار HowTo">
+<div class="phead"><span>💬 دستیار HowTo</span><button class="add" onclick="closeChat()">✕</button></div>
+<div class="plog" id="plog"></div>
+<div class="pctl" id="pctl"></div>
+</div>
+<div id="toast"></div>
+<script>
+window.addEventListener('error',e=>{try{toast('خطای غیرمنتظره: '+(e.message||'نامعلوم'))}catch(_){}});
+const E=encodeURIComponent,G=q=>'https://www.google.com/search?q='+E(q);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+/* فقط http/https مجاز است — javascript:/data:/… به «#» بی‌اثر تبدیل می‌شوند */
+const safeUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'?u:'#'}catch(e){return '#'}};
+// [phase,title,url,type,lang,free,(origin),(extras)]
+const S={
+dp:{n:'نقاشی دیجیتال',q:'digital painting',rd:'DigitalPainting',r:[
+[1,'مستندات رسمی Krita (برنامه رایگان)','https://docs.krita.org/en/user_manual.html','doc','en',1],
+[2,'ویدیوهای Ctrl+Paint','https://www.ctrlpaint.com/videos','video','en',1],
+[3,'تمرین و چالش در Krita','https://krita.org/en/','project','en',1]]},
+an:{n:'انیمیشن',q:'animation',rd:'animation',r:[
+[1,'۱۲ اصل انیمیشن','https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation','doc','en',1],
+[2,'نرم‌افزار رایگان Pencil2D','https://www.pencil2d.org/','project','en',1],
+[3,'مستندات انیمیشن Blender','https://docs.blender.org/manual/en/latest/animation/index.html','doc','en',1]]},
+'3d':{n:'طراحی سه‌بعدی',q:'3d modeling blender',rd:'blender',r:[
+[1,'آموزش‌های Blender Studio','https://studio.blender.org/training/','video','en',1],
+[2,'راهنمای رسمی Blender','https://docs.blender.org/manual/en/latest/','doc','en',1],
+[3,'CG Cookie','https://cgcookie.com/','course','en',0]]},
+fe:{n:'فرانت‌اند',q:'frontend development',rd:'Frontend',r:[
+[1,'MDN: یادگیری وب','https://developer.mozilla.org/en-US/docs/Learn_web_development','doc','en',1],
+[1,'freeCodeCamp','https://www.freecodecamp.org/learn/','course','en',1],
+[2,'javascript.info (آنلاین رایگان)','https://javascript.info/','book','en',1],
+[3,'روداپ فرانت‌اند','https://roadmap.sh/frontend','project','en',1],
+[3,'سبزلرن','https://sabzlearn.ir/','course','fa',0,'ir']]},
+be:{n:'بک‌اند',q:'backend development',rd:'webdev',r:[
+[1,'روداپ بک‌اند','https://roadmap.sh/backend','doc','en',1],
+[2,'The Odin Project','https://www.theodinproject.com/','course','en',1],
+[3,'Node.js Learn','https://nodejs.org/en/learn','doc','en',1]]},
+db:{n:'دیتابیس',q:'sql database',rd:'SQL',r:[
+[1,'SQLBolt','https://sqlbolt.com/','project','en',1],
+[2,'PostgreSQL Tutorial','https://www.postgresqltutorial.com/','doc','en',1],
+[3,'مستندات رسمی PostgreSQL','https://www.postgresql.org/docs/','doc','en',1]]},
+ux:{n:'UI/UX',q:'ui ux design',rd:'UXDesign',r:[
+[1,'Laws of UX','https://lawsofux.com/','doc','en',1],
+[2,'مقالات Nielsen Norman','https://www.nngroup.com/articles/','doc','en',1],
+[2,'Figma (ابزار رایگان)','https://www.figma.com/','project','en',1],
+[3,'Google UX Design Certificate','https://grow.google/certificates/ux-design/','course','en',0]]},
+py:{n:'پایتون',q:'python',rd:'learnpython',r:[
+[1,'آموزش رسمی پایتون','https://docs.python.org/3/tutorial/','doc','en',1],
+[2,'Automate the Boring Stuff (کتاب رایگان آنلاین)','https://automatetheboringstuff.com/','book','en',1],
+[3,'freeCodeCamp Python','https://www.freecodecamp.org/learn/scientific-computing-with-python/','course','en',1]]},
+kt:{n:'کتلین',q:'kotlin',rd:'Kotlin',r:[
+[1,'مستندات رسمی Kotlin','https://kotlinlang.org/docs/getting-started.html','doc','en',1],
+[2,'Kotlin Koans','https://play.kotlinlang.org/koans/overview','project','en',1],
+[3,'Android Basics with Compose','https://developer.android.com/courses/android-basics-compose/course','course','en',1]]},
+cpp:{n:'سی‌پلاس‌پلاس',q:'c++',rd:'cpp_questions',r:[
+[1,'LearnCpp (آموزش رایگان آنلاین)','https://www.learncpp.com/','book','en',1],
+[2,'cppreference','https://en.cppreference.com/','doc','en',1]]},
+sw:{n:'سویفت',q:'swift programming',rd:'swift',r:[
+[1,'کتاب رسمی Swift','https://docs.swift.org/swift-book/','book','en',1],
+[2,'Hacking with Swift: 100 Days','https://www.hackingwithswift.com/100','course','en',1],
+[3,'Develop in Swift (Apple)','https://developer.apple.com/tutorials/app-dev-training','project','en',1]]},
+gh:{n:'گیت و گیت‌هاب',q:'git github',rd:'github',r:[
+[1,'Learn Git Branching (تمرین تعاملی)','https://learngitbranching.js.org/','project','en',1],
+[2,'Pro Git (کتاب رایگان)','https://git-scm.com/book/en/v2','book','en',1],
+[3,'GitHub Skills','https://skills.github.com/','course','en',1]]},
+pr:{n:'پرامپت‌نویسی',q:'prompt engineering',rd:'PromptEngineering',r:[
+[1,'Prompt Engineering Guide','https://www.promptingguide.ai/','doc','en',1],
+[2,'Learn Prompting','https://learnprompting.org/','course','en',1],
+[3,'راهنمای Anthropic','https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview','doc','en',1]]},
+cb:{n:'ساخت چت‌بات',q:'build chatbot llm',rd:'ClaudeAI',r:[
+[1,'مستندات Claude API','https://docs.claude.com/','doc','en',1],
+[2,'Hugging Face LLM Course','https://huggingface.co/learn/llm-course','course','en',1],
+[3,'LangChain Docs','https://python.langchain.com/docs/','doc','en',1]]},
+ai:{n:'ساخت هوش مصنوعی',q:'machine learning',rd:'learnmachinelearning',r:[
+[1,'Google ML Crash Course','https://developers.google.com/machine-learning/crash-course','course','en',1],
+[2,'Kaggle Learn','https://www.kaggle.com/learn','project','en',1],
+[3,'fast.ai','https://course.fast.ai/','course','en',1]]}
+};
+const CATS=[['هنری','🎨','--pink',['dp','an','3d']],['وب','🌐','--lime',['fe','be','db','ux']],['برنامه‌نویسی','💻','--pur',['py','kt','cpp','sw','gh']],['هوش مصنوعی','🤖','--lime',['pr','cb','ai']]];
+const Q=[
+['سطح فعلی شما چیست؟',['مبتدی','متوسط','پیشرفته']],
+['هدف شما از یادگیری چیست؟',['علاقه شخصی','دانشگاه','ورود به بازار کار','مهاجرت','کسب درآمد'],1],
+['چه نوع آموزشی را ترجیح می‌دهید؟',['آنلاین','حضوری','ترکیبی']],
+['چه قالب آموزشی را دوست دارید؟',['دوره ساختاریافته','ویدیوهای مستقل','کلاس زنده','کتاب'],1],
+['با چه فرمتی بهتر یاد می‌گیرید؟',['ویدیو','متن و مقاله','کتاب','پروژه عملی','ترکیبی'],1],
+['منابع رایگان می‌خواهید یا پولی هم قابل قبول است؟',['فقط رایگان','رایگان و پولی']],
+['زبان منابع آموزشی؟',['فارسی','انگلیسی','هر دو']],
+['منابع ایرانی می‌خواهید یا بین‌المللی؟',['ایرانی','بین‌المللی','هر دو']],
+['چه نوع پشتیبانی آموزشی می‌خواهید؟',['یادگیری مستقل','منتور','گروه آموزشی','کلاس با استاد'],1],
+['چه منابع جانبی برایتان مفید است؟ (چند انتخاب)',['کتاب','PDF قانونی رایگان','یوتیوب','دوره','مستندات رسمی','پروژه و تمرین'],1]];
+const KT={video:'ویدیو',book:'کتاب',doc:'مستندات',course:'دوره',project:'پروژه',search:'جستجو'};
+const PH=['پایه و آشنایی','تمرین و تثبیت','پروژه واقعی','پیشرفته و ورود به جامعه'];
+const GOAL=['برای علاقه شخصی، پروژه‌های کوچک و سرگرم‌کننده بساز و عجله نکن.','سرفصل درس دانشگاهی‌ات را کنار این نقشه نگه دار و منابع را با آن هم‌راستا کن.','نمونه‌کار (Portfolio) و رزومه را از همین حالا بساز و هر پروژه را منتشر کن.','مدرک زبان و نمونه‌کار بین‌المللی را کنار مهارت تقویت کن.','پروژه‌های کوچک را در پلتفرم‌های فریلنسری امتحان کن.'];
+/* ---------- سرفصل پایه (اسکلت آموزشی هر مهارت: از ساده به پیچیده) ---------- */
+const SKY={
+dp:[{tp:['آشنایی با محیط Krita: بوم، براش، لایه','مدیریت لایه‌ها و ذخیره پروژه','پایه‌های خط و شکل: اسکچ سریع'],ex:'۱۰ اسکچ ۵ دقیقه‌ای با سه براش متفاوت بساز',pj:'یک پرتره ساده سیاه‌قلم با ۳ لایه (خط، سایه، هایلایت)',cr:['ابزارهای پایه Krita را بدون راهنما پیدا می‌کنی','یک اثر کامل را در فایل پروژه ذخیره و باز کرده‌ای']},{tp:['سایه‌روشن و منبع نور','ترکیب‌بندی: قانون یک‌سوم و نقطه کانونی','پالت رنگ محدود (۳ تا ۵ رنگ)'],ex:'یک شیء ساده را با ۳ نورپردازی متفاوت بکش',pj:'منظره ساده با یک نقطه کانونی و پالت ۴ رنگه',cr:['نور و سایه منطقی و یکدست است','ترکیب‌بندی چشم را به سوژه هدایت می‌کند']},{tp:['رندر کامل: جزئیات و بافت','رنگ‌آمیزی کاراکتر/صحنه با عمق','سبک شخصی: تحلیل ۳ اثر موردعلاقه'],ex:'یک اثر قدیمی خودت را با مهارت‌های تازه بازسازی کن',pj:'یک تصویرسازی کامل با استوری (سوژه، نور، پس‌زمینه)',cr:['اثر از فاصله و از نزدیک خوانا است','پورتفولیوی حداقل ۳ اثر منسجم داری']},{tp:['دریافت فیدبک سازنده و اعمال آن','آماده‌سازی پورتفولیو و معرفی اثر','مسیر ادامه: تصویرسازی، کانسپت‌آرت، فریلنسری'],ex:'یکی از آثار را در انجمن/شبکه هنری منتشر کن و فیدبک بگیر',pj:'بازخورد یک اثر را اعمال کن و نسخه ۲ را منتشر کن',cr:['حداقل یک فیدبک بیرونی گرفته و اعمال شده','پورتفولیو منتشرشده داری']}],
+an:[{tp:['۱۲ اصل انیمیشن: اسکواش و استرچ، تایمینگ','فریم‌به‌فریم در Pencil2D: تایم‌لاین و Onion Skin','قوس حرکت (Arcs) و اسلوی بین‌بین‌ها'],ex:'پرش یک توپ با ۳ تایمینگ متفاوت (سنگ، توپ، بادکنک)',pj:'چرخه پرش ساده ۸ تا ۱۲ فریمی',cr:['تفاوت تایمینگ‌ها را می‌توانی توضیح دهی','چرخه توپ روان و بدون پرش عجیب است']},{tp:['راه‌رفتن: تماس، پایین، گذر، بالا','انیمیشن ثانویه: مو و پارچه','پوز به پوز در برابر فریم‌به‌فریم'],ex:'یک راه‌رفتن ۱۲ فریمی کاراکتر ساده',pj:'چرخه راه‌رفتن با انیمیشن ثانویه (مو/شنل)',cr:['راه‌رفتن وزن دارد و لغزش پا ندارد','حداقل یک عنصر ثانویه درست حرکت می‌کند']},{tp:['پیش‌دستی و تعقیب (Anticipation/Follow-through)','صحنه‌سازی: دوربین و برش','پالیش: بین‌بین‌های نهایی'],ex:'یک اکشن کوتاه: پریدن و نشستن با پیش‌دستی',pj:'انیمیشن کوتاه ۱۰ تا ۳۰ ثانیه با یک ایده ساده',cr:['حرکت‌ها انگیزه و نتیجه واضح دارند','ریتم صحنه خسته‌کننده نیست']},{tp:['خروجی ویدیو و اشتراک‌گذاری','دریافت فیدبک و بازبینی','مسیر ادامه: ۲D، موشن‌گرافیک، بازی'],ex:'انیمیشنت را خروجی بگیر و در جامعه انیمیشن منتشر کن',pj:'فیدبک یک صحنه را اعمال کن و نسخه نهایی را منتشر کن',cr:['خروجی نهایی با فرمت درست منتشر شده','حداقل یک فیدبک بیرونی اعمال شده']}],
+'3d':[{tp:['محیط Blender: ناوبری، شورت‌کات‌ها','مدل‌سازی پایه: مش، اکسترود، لوپ‌کات','متریال ساده و ویوپورت رندر'],ex:'یک میز و فنجان را با اکسترود و لوپ‌کات مدل کن',pj:'صحنه ایزومتریک کوچک با ۳ آبجکت',cr:['بدون راهنما می‌توانی آبجکت بسازی و ویرایش کنی','صحنه اول رندر و ذخیره شده']},{tp:['نورپردازی سه‌نقطه‌ای','متریال PBR پایه و UV ساده','رندر: Cycles/Eevee و تنظیمات پایه'],ex:'صحنه‌ات را با ۳ نور و متریال‌های متفاوت بچین',pj:'رندر نهایی صحنه با نور و متریال درست',cr:['نور صحنه عمق و حال‌وهوا دارد','متریال‌ها واقع‌نما هستند']},{tp:['مدل‌سازی متوسط: مودیفایرها','جزئیات: Bevel، Subdivision','پست‌پروداکشن ساده'],ex:'یک آبجکت روزمره را با مودیفایرها مدل کن',pj:'یک محصول یا صحنه کامل: مدل، متریال، نور، رندر نهایی',cr:['توپولوژی تمیز و بدون کش‌مش است','رندر نهایی کیفیت ارائه دارد']},{tp:['اسکن‌لاین پورتفولیو و انتشار','دریافت فیدبک از جامعه','مسیر ادامه: مدل‌سازی، محیط‌سازی، انیمیشن'],ex:'کارهایت را در یک ترد جامعه منتشر کن و فیدبک بگیر',pj:'بازسازی یک کار مرجع با سبک خودت',cr:['پورتفولیوی حداقل ۲ کار نهایی داری','فیدبک بیرونی گرفته و اعمال شده']}],
+fe:[{tp:['HTML معنایی: ساختار صفحه','CSS: باکس‌مدل، فلکس‌باکس','اولین صفحه استاتیک کامل'],ex:'صفحه معرفی خودت را با HTML/CSS بساز',pj:'صفحه لندینگ تک‌صفحه‌ای ریسپانسیو',cr:['ساختار HTML معنایی و تمیز است','صفحه در موبایل و دسکتاپ درست دیده می‌شود']},{tp:['JavaScript پایه: متغیر، تابع، آرایه','DOM و رویدادها','فرم و اعتبارسنجی ساده'],ex:'یک تودو‌لیست با افزودن/حذف آیتم',pj:'اپ کاربردی کوچک (تودو، ماشین‌حساب یا بازی ساده)',cr:['کد بدون خطای کنسول کار می‌کند','رویدادها و DOM درست مدیریت شده']},{tp:['API و fetch','ذخیره‌سازی محلی و وضعیت','گیت و انتشار (Pages/GitHub)'],ex:'داده را از یک API عمومی بگیر و نمایش بده',pj:'اپ کامل با داده واقعی + انتشار آنلاین',cr:['اپ با داده واقعی کار می‌کند','لینک انتشار فعال است']},{tp:['یک فریمورک (React/Vue) یا عمیق‌شدن در JS','الگوهای کد و بازآرایی','مسیر شغلی: نمونه‌کار و مشارکت'],ex:'اپ قبلی را با فریمورک بازسازی کن',pj:'پورتفولیوی ۳ پروژه با README',cr:['سه پروژه منتشرشده با توضیح داری','کد در گیت‌هاب تمیز و مستند است']}],
+be:[{tp:['مفاهیم سرور، کلاینت و HTTP','اولین API ساده با Node/Express یا Python','مسیرها، پارامتر و پاسخ JSON'],ex:'API «سلام» با یک مسیر GET و یک مسیر POST',pj:'API مدیریت یادداشت: CRUD کامل',cr:['درخواست‌ها پاسخ JSON درست می‌دهند','کدهای وضعیت HTTP درست استفاده شده']},{tp:['دیتابیس: اتصال و کوئری','اعتبارسنجی ورودی','مدیریت خطا و لاگ'],ex:'CRUD را به دیتابیس وصل کن',pj:'API کامل با دیتابیس + اعتبارسنجی',cr:['ورودی نامعتبر باعث خطای ۵۰۰ نمی‌شود','داده‌ها ماندگار هستند']},{tp:['احراز هویت پایه (توکن)','تست API','مستندسازی (README + مثال)'],ex:'برای API احراز هویت ساده اضافه کن',pj:'API آماده انتشار با تست و مستندات',cr:['مسیرهای محافظت‌شده بدون توکن رد می‌شوند','حداقل تست‌های پایه پاس می‌شوند']},{tp:['انتشار (دیپلوی) و متغیرهای محیطی','نکات امنیتی پایه','مسیر ادامه: میکروسرویس، صف، کش'],ex:'API را روی یک سرویس ابری منتشر کن',pj:'نسخه منتشرشده + مستند اتصال',cr:['سرویس روی اینترنت در دسترس است','کلیدها فقط در متغیر محیطی هستند']}],
+db:[{tp:['مفاهیم رابطه‌ای: جدول، سطر، کلید','SELECT، WHERE، ORDER BY','INSERT/UPDATE/DELETE'],ex:'تمرین‌های SQLBolt تا بخش JOIN',pj:'دیتابیس کتابخانه کوچک با داده نمونه و ۱۰ کوئری',cr:['کوئری‌های پایه بدون خطا اجرا می‌شوند','خروجی کوئری‌ها با هدف مطابقت دارد']},{tp:['JOINها و روابط بین جدول‌ها','GROUP BY و توابع تجمیعی','نرمال‌سازی و طراحی اسکیمای درست'],ex:'۳ گزارش تجمیعی از داده فروش بساز',pj:'اسکیمای نرمال برای یک اپ واقعی (مثلاً فروشگاه)',cr:['روابط با کلید خارجی درست تعریف شده','گزارش‌ها با یک کوئری تولید می‌شوند']},{tp:['ایندکس و بهینه‌سازی کوئری','تراکنش و یکپارچگی','بکاپ و بازیابی'],ex:'کوئری کند را با EXPLAIN تحلیل و بهینه کن',pj:'دیتابیس کامل یک پروژه واقعی با ایندکس‌گذاری',cr:['کوئری‌های پرتکرار بهینه شده‌اند','برنامه بکاپ مشخص است']},{tp:['موضوعات پیشرفته: ویو، پروسیجر','خواندن اسکیماهای واقعی','مسیر ادامه: DBA، دیتا انجینیرینگ'],ex:'اسکیمای یک پروژه متن‌باز را تحلیل کن',pj:'مستند تحلیل یک دیتابیس واقعی + پیشنهاد بهبود',cr:['تحلیل اسکیما دقیق و قابل دفاع است','پیشنهادها عملی هستند']}],
+ux:[{tp:['اصول UX: سلسله‌مراتب، بازخورد، کنترل','Laws of UX در عمل','وایرفریم کاغذی'],ex:'۵ اپ محبوب را از نظر اصول UX تحلیل کن',pj:'وایرفریم کاغذی یک اپ ساده (۳ صفحه)',cr:['اصول را می‌توانی در نمونه‌های واقعی تشخیص دهی','وایرفریم جریان کاربر واضحی دارد']},{tp:['تحقیق کاربر: مصاحبه و پرسشنامه','پرسونا و سناریو','پروتوتایپ تعاملی در Figma'],ex:'با ۳ نفر مصاحبه کاربری کوتاه انجام بده',pj:'پروتوتایپ کلیک‌شونده یک اپ با ۵ صفحه',cr:['پرسونا از داده واقعی ساخته شده','پروتوتایپ جریان اصلی را پوشش می‌دهد']},{tp:['تست کاربردپذیری','تکرار (Iterate) بر اساس یافته‌ها','کیس‌استادی کامل'],ex:'پروتوتایپ را با ۳ کاربر تست کن و یادداشت بگیر',pj:'کیس‌استادی: مسئله، تحقیق، راه‌حل، نتیجه',cr:['یافته‌های تست به تغییر طراحی منجر شده','کیس‌استادی روند تصمیم‌ها را نشان می‌دهد']},{tp:['پورتفولیوی UX','شبکه‌سازی و منتور','مسیر ادامه: تحقیق، محصول، UI'],ex:'کیس‌استادی‌ها را در پورتفولیو منتشر کن',pj:'پورتفولیو با ۲ کیس‌استادی + بازخورد منتور',cr:['پورتفولیو منتشر و بازخورد گرفته','داستان هر کیس واضح است']}],
+py:[{tp:['نصب پایتون و اجرای اسکریپت','متغیر، شرط، حلقه','توابع و لیست'],ex:'۱۰ مسئله کوچک (جمع، FizzBuzz، معکوس رشته)',pj:'ماشین‌حساب خط فرمان با منو',cr:['برنامه‌ها بدون خطای سینتکس اجرا می‌شوند','منطق شرط/حلقه را می‌توانی توضیح دهی']},{tp:['دیکشنری، ست، تاپل','فایل و مدیریت خطا (try/except)','ماژول و pip'],ex:'برنامه دفترچه یادداشت با ذخیره در فایل',pj:'ابزار کاربردی (مدیریت مخارج/کتابخانه شخصی) با فایل',cr:['خطاها مدیریت شده و برنامه کرش نمی‌کند','داده بین اجراها ذخیره می‌شود']},{tp:['کار با کتابخانه‌ها (requests، …)','ساختار پروژه و گیت','تست ساده'],ex:'داده یک API عمومی را بگیر و پردازش کن',pj:'پروژه واقعی روی گیت‌هاب (اسکرپر/بات/ابزار) با README',cr:['پروژه روی گیت‌هاب با مستندات منتشر شده','حداقل یک قابلیت کامل کار می‌کند']},{tp:['موضوع تخصصی: وب، دیتا یا اتوماسیون','کد تمیز و بازآرایی','مسیر ادامه: بک‌اند، دیتا ساینس، اتوماسیون'],ex:'یک بخش از کد را بازآرایی و تست کن',pj:'نسخه ۲ پروژه با قابلیت تازه',cr:['کد ماژولار و خواناست','قابلیت تازه مستند شده']}],
+kt:[{tp:['نصب و Kotlin Playground','متغیر، null-safety، توابع','کالکشن‌های پایه'],ex:'تمرین‌های ساده در Playground (فیلتر، map)',pj:'برنامه کنسولی مدیریت کارها',cr:['null-safety را درست استفاده می‌کنی','برنامه کنسولی کامل اجرا می‌شود']},{tp:['کلاس، دیتاکلاس، وراثت','Lambda و کالکشن‌های پیشرفته','Kotlin Koans'],ex:'کوتلین کوانز بخش‌های Collections و Classes',pj:'بازسازی برنامه کنسولی با OOP',cr:['کوانز بدون راهنما حل می‌شوند','کد شیءگرا و تمیز است']},{tp:['پایه اندروید: Activity/Compose','State و لیست','ناوبری ساده'],ex:'اپ لیست یادداشت با Compose',pj:'اپ اندروید کوچک کامل (لیست + جزئیات)',cr:['اپ روی دستگاه/شبیه‌ساز اجرا می‌شود','State درست مدیریت شده']},{tp:['ذخیره‌سازی محلی','تست و دیباگ','مسیر ادامه: انتشار، معماری اپ'],ex:'ذخیره‌سازی داده اپ را اضافه کن',pj:'نسخه نهایی اپ با ذخیره‌سازی + آماده انتشار',cr:['داده بین اجراها می‌ماند','اپ برای انتشار آماده است']}],
+cpp:[{tp:['ساختار برنامه و کامپایل','نوع‌ها، ورودی/خروجی','شرط و حلقه'],ex:'۱۰ مسئله پایه (میانگین، بزرگ‌ترین، جدول ضرب)',pj:'برنامه کنسولی مدیریت نمرات',cr:['برنامه‌ها با کامپایلر بدون خطا ساخته می‌شوند','منطق پایه درست است']},{tp:['اشاره‌گر و حافظه','آرایه و رشته','کلاس و شیء'],ex:'پیاده‌سازی پشته با آرایه و با کلاس',pj:'بازی کنسولی ساده (حدس عدد/دوز) با کلاس‌ها',cr:['تفاوت استک و هیپ را می‌توانی توضیح دهی','حافظه دینامیکی درست آزاد می‌شود']},{tp:['STL: vector، map، algorithm','مرجع و const','ساختار پروژه چندفایلی'],ex:'۳ مسئله با STL (مرتب‌سازی، شمارش، جستجو)',pj:'برنامه مدیریت مخاطرات با فایل و STL',cr:['STL به‌جای ساختار دست‌ساز استفاده شده','پروژه چندفایلی ساخته و اجرا می‌شود']},{tp:['الگوها و قالب‌ها (پایه)','ابزارها: دیباگر، CMake','مسیر ادامه: بازی، سیستم‌ها، مسابقه'],ex:'یک باگ واقعی را با دیباگر پیدا و رفع کن',pj:'پروژه انتخابی با بیلد سیستم + README',cr:['پروژه با CMake بیلد می‌شود','دیباگ و تست انجام شده']}],
+sw:[{tp:['Swift Playground و سینتکس پایه','Optionalها و کنترل جریان','کالکشن و تابع'],ex:'تمرین‌های ساده در Playground (حلقه، دیکشنری)',pj:'برنامه کنسولی مدیریت کارها',cr:['Optionalها بدون force unwrap مدیریت می‌شوند','برنامه کنسولی کامل است']},{tp:['SwiftUI: View و Layout','State و Binding','لیست و ناوبری'],ex:'اپ لیست کارها با SwiftUI',pj:'اپ کوچک با ۲ صفحه و ناوبری',cr:['رابط در شبیه‌ساز درست رندر می‌شود','State به‌درستی به‌روز می‌شود']},{tp:['فرم و ورودی کاربر','ذخیره‌سازی (UserDefaults/File)','دیباگ و پیش‌نمایش'],ex:'فرم افزودن آیتم به لیست',pj:'اپ کاربردی کامل با ذخیره‌سازی',cr:['داده بین اجراها می‌ماند','ورودی کاربر اعتبارسنجی می‌شود']},{tp:['تست پایه','آماده‌سازی انتشار','مسیر ادامه: شبکه، معماری'],ex:'یک ماژول منطق را تست کن',pj:'نسخه نهایی + آماده‌سازی TestFlight',cr:['تست‌های پایه پاس می‌شوند','اپ برای بازبینی آماده است']}],
+gh:[{tp:['مفاهیم: repo، commit، branch','کار روزمره: add/commit/push','شاخه‌سازی و ادغام'],ex:'تمرین‌های Learn Git Branching (مقدماتی)',pj:'ریپوی شخصی با README و حداقل ۱۰ کامیت معنادار',cr:['تاریخچه کامیت خوانا و مرحله‌ای است','شاخه ساخته و ادغام کرده‌ای']},{tp:['همکاری: clone، pull request','رفع تعارض (Merge Conflict)','Issues و پروژه‌ها'],ex:'یک PR به ریپوی تمرینی بده و تعارض بساز و رفع کن',pj:'همکاری دو نفره روی یک ریپو با PR',cr:['PR با توضیح و بازبینی ثبت شده','تعارض رفع‌شده در تاریخچه دیده می‌شود']},{tp:['گیت‌هاب اکشنز پایه','انتشار Pages','مستندسازی ریپو'],ex:'یک اکشن ساده برای چک بیلد بساز',pj:'پروژه واقعی با اکشن + انتشار + مستندات',cr:['اکشن روی هر push اجرا می‌شود','پروژه منتشر و مستند است']},{tp:['مشارکت متن‌باز: یافتن issue','آداب PR و بازبینی','مسیر ادامه: DevOps، اپن‌سورس'],ex:'یک issue واقعی در پروژه‌ای متن‌باز پیدا کن',pj:'اولین PR واقعی به یک پروژه متن‌باز',cr:['PR طبق راهنمای پروژه ثبت شده','بازخورد دریافت و اعمال شده']}],
+pr:[{tp:['آناتومی پرامپت: نقش، زمینه، وظیفه','قالب خروجی مشخص','تکرار و بهبود پرامپت'],ex:'۵ پرامپت برای یک کار واحد بنویس و خروجی‌ها را مقایسه کن',pj:'کتابخانه ۱۰ پرامپت کاربردی با توضیح',cr:['تفاوت خروجی‌ها را می‌توانی توضیح دهی','پرامپت‌ها قالب خروجی مشخص دارند']},{tp:['Few-shot و مثال‌دهی','زنجیره فکر و تفکیک مراحل','محدودسازی و جلوگیری از انحراف'],ex:'یک پرامپت چندمثاله بساز و نتیجه را بسنج',pj:'پرامپت چندمرحله‌ای برای یک کار واقعی (خلاصه‌سازی/تحلیل)',cr:['خروجی‌ها پایدار و قابل تکرار هستند','حالت‌های خطا پیش‌بینی شده']},{tp:['ارزیابی خروجی: معیار و چک‌لیست','پرامپت سیستمی و پارامترها','ترکیب با داده واقعی'],ex:'چک‌لیست ارزیابی بساز و ۱۰ خروجی را بسنج',pj:'مجموعه پرامپت مستندشده برای یک کار واقعی',cr:['معیار ارزیابی مشخص و اجرا شده','نسخه نهایی بهتر از نسخه اول است']},{tp:['پرامپت در محصول: ورودی/خروجی امن','محدودیت‌های مدل','مسیر ادامه: مهندسی پرامپت پیشرفته'],ex:'پرامپتی بساز که ورودی مخرب را رد کند',pj:'مستند درس‌آموخته‌ها + کتابخانه نهایی',cr:['محدودیت‌ها مستند شده','کتابخانه نهایی قابل استفاده مجدد است']}],
+cb:[{tp:['مفهوم LLM و API','اولین فراخوانی API','پارامترها: temperature، max tokens'],ex:'یک درخواست ساده به API بفرست و پاسخ را چاپ کن',pj:'اسکریپت گفتگو با حافظه در کنسول',cr:['فراخوانی بدون خطا کار می‌کند','حافظه گفتگو کار می‌کند']},{tp:['پرامپت سیستمی و شخصیت بات','مدیریت تاریخچه و توکن','مدیریت خطا و محدودیت'],ex:'به بات شخصیت و قواعد رفتاری بده',pj:'بات تخصصی (پاسخ به سؤالات یک حوزه) با پرامپت سیستمی',cr:['بات در حوزه تعریف‌شده می‌ماند','خطاهای API مدیریت می‌شوند']},{tp:['رابط کاربری ساده (وب)','اعتبارسنجی ورودی','استقرار (دیپلوی)'],ex:'یک صفحه وب ساده برای بات بساز',pj:'چت‌بات کامل وب با بک‌اند و انتشار',cr:['گفتگو در مرورگر کار می‌کند','کلید API در فرانت‌اند نیست']},{tp:['بهبود کیفیت پاسخ','ارزیابی با سناریوهای تست','مسیر ادامه: RAG، ابزارها'],ex:'۱۰ سؤال تست بنویس و پاسخ‌ها را بسنج',pj:'نسخه نهایی + مستند تست',cr:['سناریوهای تست اجرا و مستند شده','محدودیت‌ها شناخته و مستند شده']}],
+ai:[{tp:['یادگیری ماشین چیست: داده، مدل، پیش‌بینی','آماده‌سازی داده','اولین مدل با scikit-learn یا Kaggle'],ex:'یک دیتاست ساده را بارگذاری و بررسی کن',pj:'مدل رگرسیون خطی ساده روی دیتاست کوچک',cr:['تفاوت آموزش و تست را می‌توانی توضیح دهی','اولین مدل آموزش دیده و ارزیابی شده']},{tp:['کلاسیفیکیشن و معیارهای ارزیابی','بیش‌برازش و تقسیم داده','ویژگی‌سازی'],ex:'یک مسئله طبقه‌بندی را با ۲ مدل مقایسه کن',pj:'دفترچه Kaggle کامل با تحلیل داده و مدل',cr:['معیار ارزیابی درست انتخاب شده','بیش‌برازش بررسی شده']},{tp:['مدل‌های درختی و جنگل تصادفی','تنظیم هایپرپارامتر','روایت نتیجه (Storytelling)'],ex:'مدل خود را با تغییر پارامترها بهبود بده',pj:'شرکت در یک مسابقه ورودی Kaggle',cr:['بهبود نسبت به مدل پایه قابل اندازه‌گیری است','یافته‌ها به زبان ساده روایت شده']},{tp:['مقدمه یادگیری عمیق','مسئولانه بودن: سوگیری و داده','مسیر ادامه: بینایی، متن، MLOps'],ex:'محدودیت‌های مدل خودت را مستند کن',pj:'پروژه نهایی با گزارش و دیتاست',cr:['گزارش پروژه کامل و صادقانه است','محدودیت‌ها و سوگیری‌ها ذکر شده']}]
+};
+/* ---------- غنیم‌ت منابع: ارائه‌دهنده، توضیح، سطح، تاریخ بررسی (lv: ۱=مبتدی ۲=متوسط ۳=پیشرفته) ---------- */
+const RX={
+'https://docs.krita.org/en/user_manual.html':{pv:'Krita',d:'مستند رسمی برنامه رایگان Krita؛ ابزارها، لایه‌ها و براش‌ها',lv:1,v:'۱۴۰۵/۰۹'},
+'https://www.ctrlpaint.com/videos':{pv:'Ctrl+Paint',d:'ویدیوهای آموزشی منظم از مبانی نقاشی دیجیتال',lv:1,v:'۱۴۰۵/۰۹'},
+'https://krita.org/en/':{pv:'Krita',d:'سایت رسمی: دانلود برنامه و تمرین با ابزار واقعی',lv:1,v:'۱۴۰۵/۰۹'},
+'https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation':{pv:'ویکی‌پدیا',d:'مرجع ۱۲ اصل کلاسیک انیمیشن با مثال',lv:1,v:'۱۴۰۵/۰۹'},
+'https://www.pencil2d.org/':{pv:'Pencil2D',d:'نرم‌افزار رایگان انیمیشن دوبعدی برای شروع',lv:1,v:'۱۴۰۵/۰۹'},
+'https://docs.blender.org/manual/en/latest/animation/index.html':{pv:'Blender',d:'مستند رسمی انیمیشن Blender',lv:2,v:'۱۴۰۵/۰۹'},
+'https://studio.blender.org/training/':{pv:'Blender Studio',d:'آموزش‌های رسمی تیم Blender',lv:2,v:'۱۴۰۵/۰۹'},
+'https://docs.blender.org/manual/en/latest/':{pv:'Blender',d:'راهنمای کامل رسمی Blender',lv:1,v:'۱۴۰۵/۰۹'},
+'https://cgcookie.com/':{pv:'CG Cookie',d:'دوره‌های ساختاریافته Blender (پولی)',lv:2,v:'۱۴۰۵/۰۹'},
+'https://developer.mozilla.org/en-US/docs/Learn_web_development':{pv:'Mozilla (MDN)',d:'مرجع استاندارد یادگیری وب',lv:1,v:'۱۴۰۵/۰۹'},
+'https://www.freecodecamp.org/learn/':{pv:'freeCodeCamp',d:'دوره‌های تعاملی رایگان با تمرین',lv:1,v:'۱۴۰۵/۰۹'},
+'https://javascript.info/':{pv:'javascript.info',d:'کتاب آنلاین مدرن جاوااسکریپت با تمرین',lv:2,v:'۱۴۰۵/۰۹'},
+'https://roadmap.sh/frontend':{pv:'roadmap.sh',d:'نقشه مهارت‌های فرانت‌اند برای برنامه‌ریزی',lv:2,v:'۱۴۰۵/۰۹'},
+'https://sabzlearn.ir/':{pv:'سبزلرن',d:'دوره‌های فارسی برنامه‌نویسی وب (پولی)',lv:1,v:'۱۴۰۵/۰۹'},
+'https://roadmap.sh/backend':{pv:'roadmap.sh',d:'نقشه مهارت‌های بک‌اند',lv:1,v:'۱۴۰۵/۰۹'},
+'https://www.theodinproject.com/':{pv:'The Odin Project',d:'سرفصل کامل رایگان وب با پروژه‌محوری',lv:1,v:'۱۴۰۵/۰۹'},
+'https://nodejs.org/en/learn':{pv:'Node.js',d:'مستند رسمی یادگیری Node.js',lv:2,v:'۱۴۰۵/۰۹'},
+'https://sqlbolt.com/':{pv:'SQLBolt',d:'تمرین تعاملی SQL از صفر',lv:1,v:'۱۴۰۵/۰۹'},
+'https://www.postgresqltutorial.com/':{pv:'PostgreSQL Tutorial',d:'آموزش گام‌به‌گام PostgreSQL',lv:2,v:'۱۴۰۵/۰۹'},
+'https://www.postgresql.org/docs/':{pv:'PostgreSQL',d:'مستند رسمی مرجع',lv:3,v:'۱۴۰۵/۰۹'},
+'https://lawsofux.com/':{pv:'Laws of UX',d:'قوانین کاربردپذیری با مثال',lv:1,v:'۱۴۰۵/۰۹'},
+'https://www.nngroup.com/articles/':{pv:'Nielsen Norman Group',d:'مقالات مرجع تجربه کاربری',lv:2,v:'۱۴۰۵/۰۹'},
+'https://www.figma.com/':{pv:'Figma',d:'ابزار رایگان طراحی و پروتوتایپ',lv:1,v:'۱۴۰۵/۰۹'},
+'https://grow.google/certificates/ux-design/':{pv:'Google',d:'گواهینامه UX گوگل (پولی)',lv:1,v:'۱۴۰۵/۰۹'},
+'https://docs.python.org/3/tutorial/':{pv:'Python',d:'آموزش رسمی پایتون',lv:1,v:'۱۴۰۵/۰۹'},
+'https://automatetheboringstuff.com/':{pv:'Al Sweigart',d:'کتاب رایگان اتوماسیون با پایتون',lv:1,v:'۱۴۰۵/۰۹'},
+'https://www.freecodecamp.org/learn/scientific-computing-with-python/':{pv:'freeCodeCamp',d:'دوره پایتون با گواهی رایگان',lv:2,v:'۱۴۰۵/۰۹'},
+'https://kotlinlang.org/docs/getting-started.html':{pv:'JetBrains',d:'مستند رسمی کتلین',lv:1,v:'۱۴۰۵/۰۹'},
+'https://play.kotlinlang.org/koans/overview':{pv:'JetBrains',d:'تمرین‌های تعاملی کتلین',lv:2,v:'۱۴۰۵/۰۹'},
+'https://developer.android.com/courses/android-basics-compose/course':{pv:'Google',d:'دوره رسمی اندروید با Compose',lv:2,v:'۱۴۰۵/۰۹'},
+'https://www.learncpp.com/':{pv:'LearnCpp',d:'آموزش کامل رایگان C++',lv:1,v:'۱۴۰۵/۰۹'},
+'https://en.cppreference.com/':{pv:'cppreference',d:'مرجع استاندارد C++',lv:3,v:'۱۴۰۵/۰۹'},
+'https://docs.swift.org/swift-book/':{pv:'Apple',d:'کتاب رسمی Swift',lv:1,v:'۱۴۰۵/۰۹'},
+'https://www.hackingwithswift.com/100':{pv:'Hacking with Swift',d:'مسیر ۱۰۰ روزه سویفت و SwiftUI',lv:1,v:'۱۴۰۵/۰۹'},
+'https://developer.apple.com/tutorials/app-dev-training':{pv:'Apple',d:'آموزش رسمی توسعه اپ Apple',lv:2,v:'۱۴۰۵/۰۹'},
+'https://learngitbranching.js.org/':{pv:'learngitbranching',d:'تمرین تعاملی شاخه‌سازی گیت',lv:1,v:'۱۴۰۵/۰۹'},
+'https://git-scm.com/book/en/v2':{pv:'Pro Git',d:'کتاب رسمی گیت (رایگان)',lv:2,v:'۱۴۰۵/۰۹'},
+'https://skills.github.com/':{pv:'GitHub',d:'تمرین‌های رسمی مهارت‌های گیت‌هاب',lv:2,v:'۱۴۰۵/۰۹'},
+'https://www.promptingguide.ai/':{pv:'Prompting Guide',d:'راهنمای جامع مهندسی پرامپت',lv:1,v:'۱۴۰۵/۰۹'},
+'https://learnprompting.org/':{pv:'Learn Prompting',d:'دوره رایگان پرامپت‌نویسی',lv:1,v:'۱۴۰۵/۰۹'},
+'https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview':{pv:'Anthropic',d:'راهنمای رسمی پرامپت‌نویسی Claude',lv:2,v:'۱۴۰۵/۰۹'},
+'https://docs.claude.com/':{pv:'Anthropic',d:'مستند API کلود',lv:2,v:'۱۴۰۵/۰۹'},
+'https://huggingface.co/learn/llm-course':{pv:'Hugging Face',d:'دوره رایگان LLM',lv:2,v:'۱۴۰۵/۰۹'},
+'https://python.langchain.com/docs/':{pv:'LangChain',d:'مستند ساخت اپ‌های LLM',lv:3,v:'۱۴۰۵/۰۹'},
+'https://developers.google.com/machine-learning/crash-course':{pv:'Google',d:'دوره فشرده رسمی ML گوگل',lv:1,v:'۱۴۰۵/۰۹'},
+'https://www.kaggle.com/learn':{pv:'Kaggle',d:'دوره‌های کوتاه با تمرین واقعی',lv:1,v:'۱۴۰۵/۰۹'},
+'https://course.fast.ai/':{pv:'fast.ai',d:'دوره یادگیری عمیق کاربردی',lv:3,v:'۱۴۰۵/۰۹'}
+};
+let a={},qi=0,sk=null,pendT=null;
+let CH={h:[],multi:null,extras:[],shown:new Set(),curPhases:[1,2,3,4],opened:false,fixMode:false,pool:[],crit:{},hist:[],draft:''};
+let PHLOG=[];let PROG={done:{},as:{}};let AIROAD={key:null,data:null};let AIPROF={key:null,data:null};
+const $=document.getElementById('app');
+function chReset(){CH={h:[],multi:null,extras:[],shown:new Set(),curPhases:[1,2,3,4],opened:false,fixMode:false,pool:[],crit:{},hist:[],draft:''};PHLOG=[]}
+/* ---------- دقت فیلترها: قانون سخت زبان/خاستگاه ---------- */
+const OK=r=>(a[5]==0?r.f==1:1)&&(a[6]==0?r.l=='fa':a[6]==1?r.l=='en':1)&&(a[7]==0?r.o=='ir':a[7]==1?r.o!='ir':1);
+const noFa=()=>a[6]==1||a[7]==1;
+const du=u=>{try{return decodeURIComponent(u)}catch(e){return u}};
+let toastT=null;function toast(t){const el=document.getElementById('toast');if(!el)return;el.textContent=t;el.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>{el.style.display='none'},7000)}
+document.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button===1)return;const a=e.target&&e.target.closest?e.target.closest('a[target="_blank"]'):null;if(!a)return;e.preventDefault();if(!/^https?:/i.test(a.href))return;let w=null;try{w=window.open(a.href,'_blank')}catch(err){}
+if(w)return;let top=true;try{top=window.top===window}catch(err){top=false}
+if(top)location.href=a.href;else toast('پیش‌نمایش لینک‌های بیرونی را باز نمی‌کند؛ فایل را مستقیم در مرورگر باز کن. لینک: '+a.href)});
+/* ---------- ذخیره‌سازی محلی (localStorage امن) ---------- */
+const ST={ok:(()=>{try{const k='__howto_t';localStorage.setItem(k,'1');localStorage.removeItem(k);return true}catch(e){return false}})(),
+key:'howto_v1',
+load(){if(!this.ok)return null;try{const s=this.sane(JSON.parse(localStorage.getItem(this.key)||'null'));return s||null}catch(e){return null}},
+/* پالایش داده بازیابی‌شده: ساختار نامعتبر، مهارت ناشناس، گزینه خارج از محدوده و لینک غیر http(s) حذف می‌شوند */
+sane(d){if(!d||typeof d!=='object'||!S[d.sk])return null;const okOpt=(i,x)=>Number.isInteger(x)&&x>=0&&x<Q[i][1].length;const a2={};for(let i=0;i<10;i++){const v=d.a?d.a[i]:undefined;if(v===undefined)continue;if(Q[i][2]){if(Array.isArray(v)&&v.length&&v.every(x=>okOpt(i,x)))a2[i]=v}else if(okOpt(i,v))a2[i]=v}if(a2[0]===undefined)return null;const ex=(Array.isArray(d.extras)?d.extras:[]).filter(e=>e&&typeof e==='object'&&Number.isInteger(e.p)&&e.p>=0&&e.p<=4&&e.r&&typeof e.r.t==='string'&&e.r.t.length<=200&&safeUrl(e.r.u)!=='#').slice(0,40).map(e=>({p:e.p,r:{p:e.r.p,t:e.r.t,u:e.r.u,k:KT[e.r.k]?e.r.k:'search',l:e.r.l==='fa'?'fa':'en',f:e.r.f?1:0,o:e.r.o==='ir'?'ir':'i'}}));const done={};if(d.done&&typeof d.done==='object')for(const k of Object.keys(d.done)){const n=+k;if(Number.isInteger(n)&&n>=1&&n<=4&&d.done[k])done[n]=true}const as={};if(d.as&&typeof d.as==='object')for(const k of Object.keys(d.as)){const n=+k,s=d.as[k];if(Number.isInteger(n)&&n>=1&&n<=4&&s&&typeof s==='object')as[n]={c:Array.isArray(s.c)?s.c.slice(0,8).map(x=>!!x):[],out:typeof s.out==='string'?s.out.slice(0,2000):'',fb:(s.fb&&typeof s.fb==='object')?{ai:!!s.fb.ai,verdict:s.fb.verdict==='pass'?'pass':'needs_work',criteria:Array.isArray(s.fb.criteria)?s.fb.criteria.slice(0,8).map(c=>({name:String((c&&c.name)||'').slice(0,200),status:(c&&['ok','partial','missing'].includes(c.status))?c.status:'missing',reason:String((c&&c.reason)||'').slice(0,300)})):[],advice:String(s.fb.advice||'').slice(0,500),err:!!s.fb.err,msg:String(s.fb.msg||'').slice(0,200)}:null}}const ai=x=>(x&&typeof x==='object'&&typeof x.key==='string'&&x.key.length<=300&&x.data&&typeof x.data==='object')?{key:x.key,data:x.data}:{key:null,data:null};return {sk:d.sk,a:a2,extras:ex,done:done,as:as,airoad:ai(d.airoad),aiprof:ai(d.aiprof),ts:+d.ts||Date.now()}},
+save(){if(!this.ok||!sk)return;try{localStorage.setItem(this.key,JSON.stringify({sk:sk,a:a,extras:CH.extras,done:PROG.done,as:PROG.as,airoad:AIROAD,aiprof:AIPROF,ts:Date.now()}))}catch(e){}},
+clear(){if(!this.ok)return;try{localStorage.removeItem(this.key)}catch(e){}}};
+/* ---------- کلاینت هوش مصنوعی (پراکسی سرور؛ کلید هرگز در فرانت‌اند نیست) ---------- */
+const AI={mode:'off',info:null,
+paint(){const el=document.getElementById('aimode');if(!el)return;
+if(this.mode=='live')el.textContent='🤖 هوش مصنوعی فعال'+(this.info&&this.info.model?' · '+this.info.model:'');
+else if(this.mode=='demo')el.textContent='⚠ حالت آزمایشی — بدون اتصال به مدل';
+else el.textContent='⏳ بررسی وضعیت هوش مصنوعی…';
+el.style.background=this.mode=='live'?'var(--lime)':'var(--pink)'},
+async init(){if(location.protocol=='file:'){this.mode='demo';this.paint();return}
+try{const c=new AbortController();const t=setTimeout(()=>c.abort(),3500);
+const r=await fetch('/api/health',{signal:c.signal});clearTimeout(t);
+if(!r.ok)throw 0;const d=await r.json();this.info=d;this.mode=d.ai?'live':'demo'}
+catch(e){this.mode='demo'}
+this.paint();if(sk&&document.getElementById('aictl'))paintAiCtl()},
+async task(p){if(this.mode!='live')throw{code:'demo',msg:'حالت آزمایشی است'};
+const c=new AbortController();const t=setTimeout(()=>c.abort(),70000);
+try{const r=await fetch('/api/ai/task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:c.signal});
+const d=await r.json().catch(()=>({}));
+if(!r.ok)throw{code:r.status,msg:d.error||('خطای سرور '+r.status)};
+return d}finally{clearTimeout(t)}}};
+function home(){chReset();qi=0;a={};sk=null;
+document.getElementById('fab').style.display='none';closeChat();
+const sv=ST.load();let banner='';
+if(sv&&sv.sk&&S[sv.sk]){const dt=new Date(sv.ts||Date.now()).toLocaleDateString('fa-IR');
+banner=`<div class="card" style="background:var(--pink)"><b>👋 نقشه «${S[sv.sk].n}» از دفعه قبل ذخیره شده (${dt}).</b><div class="opts" style="margin-top:8px"><button class="btn p" onclick="continueSaved()">ادامه نقشه</button><button class="btn" onclick="ST.clear();home()">شروع تازه</button></div></div>`}
+$.innerHTML=banner+`<div class="card hero"><h1>یادگیری هر مهارت، با یک <mark>نقشه راه</mark></h1><p>مهارتت را انتخاب کن، ۱۰ سؤال کوتاه جواب بده و نقشه مسیر به‌همراه لینک منابع و جامعه‌های یادگیری را بگیر.</p></div>`+
+CATS.map(c=>`<div class="card cat"><h2><span style="background:var(${c[2]})">${c[1]} ${c[0]}</span></h2><div class="grid">${c[3].map(k=>`<button class="btn sk" onclick="start('${k}')">${S[k].n}</button>`).join('')}</div></div>`).join('');scrollTo(0,0)}
+function continueSaved(){const sv=ST.load();if(!sv||!S[sv.sk]){toast('نسخه ذخیره‌شده معتبر نبود.');return}
+sk=sv.sk;a=sv.a||{};CH.extras=sv.extras||[];PROG={done:sv.done||{},as:sv.as||{}};AIROAD=sv.airoad||{key:null,data:null};AIPROF=sv.aiprof||{key:null,data:null};qi=10;result()}
+function wipe(){ST.clear();PROG={done:{},as:{}};AIROAD={key:null,data:null};AIPROF={key:null,data:null};toast('اطلاعات شما از این مرورگر حذف شد.');home()}
+function start(k){sk=k;qi=0;a={};chReset();chatView()}
+/* ---------- چت‌باکس مصاحبه: ۱۰ سوال، حبابی، با چندگزینه‌ای ---------- */
+function chatView(){
+$.innerHTML=`<div class="card chatcard"><p class="note">مهارت: <b>${S[sk].n}</b></p><div class="bar"><i id="cbar" style="width:0%"></i></div><div class="chatlog" id="clog"></div><div class="chips" style="justify-content:flex-end"><button class="opt" onclick="back()">← اصلاح پاسخ قبلی</button></div></div>`;
+if(!CH.h.length)CH.h.push({w:'b',t:`سلام! برای ساخت نقشه راه «${S[sk].n}» ۱۰ سؤال کوتاه دارم. هر جواب، منابع نقشه‌ات را عوض می‌کند.`});
+ask()}
+function ansLabel(k){const v=a[k],q=Q[k];return Array.isArray(v)?v.map(x=>q[1][x]).join('، '):q[1][v]}
+function ask(){const q=Q[qi];CH.multi=q[2]?new Set(a[qi]||[]):null;CH.h.push({w:'b',t:q[0]+(q[2]?'\n(می‌توانی چند گزینه انتخاب کنی)':''),q:qi});paint()}
+function paint(){
+const log=document.getElementById('clog');if(!log)return;
+log.innerHTML=CH.h.map(m=>m.w=='b'?`<div class="msg bot">${m.q!=null?`<span class="chip">سؤال ${m.q+1} از ۱۰</span> `:''}${esc(m.t)}</div>`:`<div class="msg me">${esc(m.t)}</div>`).join('')+pendingOpts();
+log.scrollTop=log.scrollHeight;
+const bar=document.getElementById('cbar');if(bar)bar.style.width=Math.min((qi+1),10)*10+'%'}
+function pendingOpts(){
+if(qi>=10)return '';
+const q=Q[qi],multi=q[2],sel=multi?(CH.multi||new Set()):null;
+const chips=q[1].map((o,i)=>{const on=multi?sel.has(i):a[qi]===i;return `<button class="opt${on?' on':''}" onclick="pick(${i})">${o}</button>`}).join('');
+const cf=multi?`<button class="opt on" onclick="confirmMulti()">تأیید ✓</button>`:'';
+return `<div class="chips">${chips}${cf}</div>`}
+function pick(i){const q=Q[qi];
+if(q[2]){CH.multi=CH.multi||new Set();CH.multi.has(i)?CH.multi.delete(i):CH.multi.add(i);paint()}
+else{a[qi]=i;CH.h.push({w:'m',t:q[1][i]});advance()}}
+function confirmMulti(){const q=Q[qi],sel=CH.multi?[...CH.multi]:[];
+if(!sel.length){toast('حداقل یک گزینه را انتخاب کن');return}
+a[qi]=sel;CH.h.push({w:'m',t:sel.map(i=>q[1][i]).join('، ')});advance()}
+function advance(){CH.multi=null;
+if(CH.fixMode){CH.fixMode=false;CH.h.push({w:'b',t:'نقشه راه به‌روز شد ✅'});paint();pendT=setTimeout(result,600);return}
+if(qi==9){qi=10;CH.h.push({w:'b',t:'عالی! 🎉 همه پاسخ‌ها را دارم. نقشه راهت را می‌سازم…'});paint();pendT=setTimeout(result,600);return}
+qi++;ask()}
+function back(){
+if(qi==0)return;if(qi==10)clearTimeout(pendT);
+while(CH.h.length&&CH.h[CH.h.length-1].w=='m')CH.h.pop();
+if(CH.h.length&&!CH.h[CH.h.length-1].q&&CH.h[CH.h.length-1].w=='b')CH.h.pop();
+if(CH.h.length&&CH.h[CH.h.length-1].q!=null)CH.h.pop();
+qi--;CH.multi=Q[qi][2]?new Set(a[qi]||[]):null;paint()}
+function gotoQ(i){closeChat();CH.opened=false;PHLOG=[];qi=i;CH.fixMode=true;CH.multi=null;
+CH.h=[{w:'b',t:'بریم یکی از پاسخ‌هات را اصلاح کنیم ✏ — جواب‌های قبلی‌ات این‌جاست؛ سؤال '+(i+1)+' را دوباره جواب بده.'}];
+for(let k=0;k<i;k++){CH.h.push({w:'b',t:Q[k][0],q:k});CH.h.push({w:'m',t:ansLabel(k)})}
+chatView()}
+/* ---------- استخر منابع (مشترک بین نقشه و چت) ---------- */
+const R=r=>Object.assign({p:r[0],t:r[1],u:r[2],k:r[3],l:r[4],f:r[5],o:r[6]||'i'},r[7]||{});
+const resA=(r,ex)=>{const x=RX[r.u]||r;const lvx=x.lv?['','مبتدی','متوسط','پیشرفته'][x.lv]:'';
+return `<a class="res" href="${safeUrl(r.u)}" target="_blank" rel="noopener" title="${esc(x.d||r.t)}"><b>${esc(r.t)}</b> <span class="chip">${KT[r.k]||r.k}</span><span class="chip f">${r.f?'رایگان':'پولی'}</span><span class="chip l">${r.l=='fa'?'فارسی':'English'}</span>${lvx?`<span class="chip lv">سطح ${lvx}</span>`:''}${x.pv?`<span class="chip pv">${esc(x.pv)}</span>`:''}${ex?'<span class="chip">از چت ➕</span>':''}<span class="rdesc">${esc(x.d||'')}</span><small>${du(r.u)}${x.v?' · بررسی: '+(x.v=='زنده'?'جستجوی زنده':x.v):''}</small></a>`};
+function pool(){const s=S[sk],prog=['py','kt','cpp','sw','gh','fe','be','db'].includes(sk),topic=s.q.replace(/[ +]+/g,'-');let all=s.r.map(R);
+all.push(R([1,'ویدیوها در آپارات',`https://www.aparat.com/search/${E(s.n)}`,'video','fa',1,'ir',{pv:'آپارات',d:'جستجوی زنده ویدیوهای فارسی',v:'زنده'}]),R([2,'دوره‌های فارسی مکتب‌خونه',G('site:maktabkhooneh.org '+s.n),'course','fa',0,'ir',{pv:'مکتب‌خونه',d:'جستجوی زنده دوره‌های فارسی (پولی)',v:'زنده'}]),R([2,'دوره‌های فرادرس',G('site:faradars.org '+s.n),'course','fa',0,'ir',{pv:'فرادرس',d:'جستجوی زنده دوره‌های فارسی (پولی)',v:'زنده'}]));
+if(prog)all.push(R([3,'تمرین و مسئله در کوئرا','https://quera.org/','project','fa',1,'ir',{pv:'کوئرا',d:'مسئله و مسابقه برنامه‌نویسی به فارسی',lv:2,v:'۱۴۰۵/۰۹'}]));
+all.push(R([4,'پروژه‌های متن‌باز در GitHub',`https://github.com/topics/${topic}`,'project','en',1,'',{pv:'GitHub',d:'پروژه‌های واقعی متن‌باز برای مطالعه و ایده',lv:3,v:'۱۴۰۵/۰۹'}]));return all}
+/* ---------- پروفایل آموزشی (تحلیل قاعده‌محور + اختیاری: تحلیل هوشمند) ---------- */
+function stKey(){return sk+'|'+JSON.stringify(a)}
+function buildProfile(){const L=i=>Array.isArray(a[i])?a[i].map(x=>Q[i][1][x]):(a[i]!=null?[Q[i][1][a[i]]]:[]);
+return {skill:S[sk].n,level:Q[0][1][a[0]]||'—',goals:L(1),mode:L(2),formats:L(3),learn:L(4),cost:Q[5][1][a[5]]||'—',lang:Q[6][1][a[6]]||'—',origin:Q[7][1][a[7]]||'—',support:L(8),extras:L(9)}}
+function profileRules(){const st=new Set(),fo=new Set();
+if((a[4]||[]).includes(3))st.add('عمل‌گرا: یادگیری‌ات با پروژه واقعی جلو می‌رود');
+if((a[3]||[]).includes(0))st.add('ساختارمحور: با دوره و تمرین منظم بهتر پیش می‌روی');
+if((a[4]||[]).includes(0))st.add('دیداری: ویدیو برایت مؤثرترین قالب است');
+if((a[4]||[]).includes(1))st.add('خوانا: متن و مستندات را خوب پردازش می‌کنی');
+if(a[5]==0)fo.add('بودجه محدود: مسیر باید عمدتاً با منابع رایگان چیده شود');
+if(a[0]==0)fo.add('پایه‌ها: قبل از سرعت گرفتن، مفاهیم ابتدایی باید تثبیت شوند');
+if((a[8]||[]).includes(1))fo.add('بازخورد انسانی: برای پیشرفت سریع‌تر منتور/گروه لازم داری');
+if((a[1]||[]).includes(2))fo.add('بازار کار: نمونه‌کار و انتشار پروژه‌ها از همین مرحله اول مهم است');
+if(!st.size)st.add('ترکیب سبک‌های یادگیری: مسیر ترکیبی برایت مناسب است');
+if(!fo.size)fo.add('تمرکز: استمرار روزانه حتی ۲۰ دقیقه‌ای');
+return {st:[...st].slice(0,3),fo:[...fo].slice(0,3),tip:'بهترین پیشرفت با تمرین منظم + یک پروژه کوچک در هر مرحله به دست می‌آید؛ بعد از هر مرحله از بخش ارزیابی استفاده کن.'}}
+function profileHtml(){const pf=buildProfile(),r=profileRules();
+const row=(k,v)=>`<p class="note" style="margin:2px 0"><b>${k}:</b> ${esc(Array.isArray(v)?v.join('، '):v)}</p>`;
+return `<div class="card"><h2>🧬 پروفایل آموزشی تو</h2>${row('مهارت',pf.skill)}${row('سطح',pf.level)}${row('هدف‌ها',pf.goals)}${row('نوع آموزش',pf.mode)}${row('قالب',pf.formats)}${row('سبک یادگیری',pf.learn)}${row('هزینه',pf.cost)}${row('زبان منابع',pf.lang)}${row('خاستگاه',pf.origin)}${row('پشتیبانی',pf.support)}${row('منابع جانبی',pf.extras)}
+<p style="margin:10px 0 4px"><b>تحلیل قاعده‌محور (بر اساس پاسخ‌های تو):</b></p><ul class="tlist">${r.st.map(s=>'<li>💪 '+esc(s)+'</li>').join('')}${r.fo.map(s=>'<li>🎯 '+esc(s)+'</li>').join('')}</ul><p class="note">💡 ${esc(r.tip)}</p>
+<div id="aiprof"></div><div id="aictl"></div></div>`}
+function paintAiCtl(){const el=document.getElementById('aictl');if(!el)return;
+if(AI.mode=='live')el.innerHTML='<div class="opts" style="margin-top:10px"><button class="btn v" onclick="aiProfile()">✨ تحلیل هوشمند پروفایل</button><button class="btn v" onclick="aiEnhance()">✨ شخصی‌سازی نقشه با AI</button></div>';
+else el.innerHTML='<p class="note">⚠ حالت آزمایشی: تحلیل و شخصی‌سازی هوشمند خاموش است. برای فعال‌سازی، سرور را با کلید API اجرا کن (README → راهنمای اتصال).</p>'}
+let AIPROFbusy=false;
+async function aiProfile(){if(AI.mode!='live'||AIPROFbusy)return;AIPROFbusy=true;
+const el=document.getElementById('aiprof');if(!el){AIPROFbusy=false;return}
+el.innerHTML='<p class="note">✨ در حال تحلیل هوشمند…</p>';
+try{const d=await AI.task({task:'profile',payload:{profile:buildProfile()}});
+AIPROF={key:stKey(),data:d};ST.save();paintAiProf()}
+catch(e){el.innerHTML='<p class="note">⚠ '+esc((e&&e.msg)||'تحلیل هوشمند ناموفق بود.')+' <button class="opt" onclick="aiProfile()">تلاش مجدد</button></p>'}
+AIPROFbusy=false}
+function paintAiProf(){const el=document.getElementById('aiprof');if(!el)return;
+if(AIPROF.key===stKey()&&AIPROF.data){const d=AIPROF.data;
+el.innerHTML='<span class="chip">✨ تحلیل هوشمند</span><p>'+esc(d.summary)+'</p><ul class="tlist">'+(d.strengths||[]).map(s=>'<li>💪 '+esc(s)+'</li>').join('')+(d.focus||[]).map(s=>'<li>🎯 '+esc(s)+'</li>').join('')+'</ul><p class="note">💡 '+esc(d.tip)+'</p>'}
+else el.innerHTML=''}
+/* ---------- سرفصل مرحله + ارزیابی ---------- */
+function phaseBody(p,ai){const skd=(SKY[sk]&&SKY[sk][p-1])||{tp:[],ex:'—',pj:'—',cr:['—']};
+const d=ai||{};const tp=d.topics&&d.topics.length?d.topics:skd.tp;const ex=d.exercise||skd.ex;const pj=d.project||skd.pj;const cr=d.criteria&&d.criteria.length?d.criteria:skd.cr;
+CH.crit[p]=cr;
+const s=PROG.as[p]||(PROG.as[p]={c:[],out:'',fb:null});
+if(s.c.length!=cr.length)s.c=new Array(cr.length).fill(false);
+return `<div class="pbody">${ai?'<span class="chip">✨ شخصی‌سازی‌شده با هوش مصنوعی</span>':'<span class="chip f">قالب پایه — برای شخصی‌سازی هوشمند به سرور با کلید API وصل شو</span>'}
+<p><b>📚 موضوعات ضروری (به ترتیب پیش‌نیاز):</b></p><ul class="tlist">${tp.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul>
+<p><b>✏️ تمرین:</b> ${esc(ex)}</p><p><b>🛠 پروژه پیشنهادی:</b> ${esc(pj)}</p>
+<p><b>✅ معیار پایان مرحله:</b></p><ul class="tlist">${cr.map(c=>'<li>'+esc(c)+'</li>').join('')}</ul></div>
+<div class="assess"><b>🎯 ارزیابی این مرحله</b>
+${cr.map((c,i)=>`<label class="crit"><input type="checkbox"${s.c[i]?' checked':''} onchange="toggleCrit(${p},${i})"> ${esc(c)}</label>`).join('')}
+<textarea id="ao${p}" placeholder="خروجی خودت را بنویس یا لینک پروژه (مثلاً گیت‌هاب) را بگذار…">${esc(s.out||'')}</textarea>
+<div class="opts"><button class="btn p" onclick="assess(${p})">ثبت و دریافت بازخورد</button>${PROG.done[p]?`<button class="btn" onclick="markDone(${p},false)">لغو تکمیل</button>`:`<button class="btn v" onclick="markDone(${p},true)">${(s.fb&&s.fb.verdict=='needs_work'&&s.confirm==p)?'⚠ مطمئنم، تأیید نهایی':'مرحله را کامل کردم ✓'}</button>`}</div>
+<div id="afb${p}">${fbHtml(p)}</div></div>`}
+function fbHtml(p){const s=PROG.as[p];
+if(!s||!s.fb)return '<p class="note">هنوز بازخوردی ثبت نشده.</p>';
+const f=s.fb;
+if(f.err)return `<p class="note">⚠ ${esc(f.msg||'خطا')}</p><button class="opt" onclick="assess(${p})">تلاش مجدد</button>`;
+const rows=(f.criteria||[]).map(c=>`<li><span class="chip ${c.status=='ok'?'':c.status=='partial'?'l':'f'}">${c.status=='ok'?'برآورده':c.status=='partial'?'ناقص':'انجام‌نشده'}</span> ${esc(c.name)} — ${esc(c.reason)}</li>`).join('');
+return `${f.ai?'<span class="chip">🤖 بازخورد هوشمند</span>':'<span class="chip f">خودارزیابی قاعده‌محور (بدون مدل)</span>'}<ul class="tlist">${rows}</ul><p><b>نتیجه:</b> ${f.verdict=='pass'?'✅ واجد شرایط مرحله بعد':'⚠ نیازمند تکمیل'}</p><p class="note">${esc(f.advice||'')}</p>`}
+function toggleCrit(p,i){const s=PROG.as[p]||(PROG.as[p]={c:[],out:'',fb:null});s.c[i]=!s.c[i];ST.save()}
+function assess(p){const s=PROG.as[p]||(PROG.as[p]={c:[],out:'',fb:null});
+const ta=document.getElementById('ao'+p);if(ta)s.out=ta.value;
+const cr=CH.crit[p]||((SKY[sk]&&SKY[sk][p-1])||{cr:[]}).cr;
+if(AI.mode=='live'){const box=document.getElementById('afb'+p);if(box)box.innerHTML='<p class="note">🤖 در حال ارزیابی…</p>';
+AI.task({task:'assess',payload:{skillName:S[sk].n,level:a[0],phase:PH[p-1],criteria:cr,output:s.out,checked:cr.map((c,i)=>!!s.c[i])}})
+.then(d=>{s.fb={ai:true,...d};s.confirm=null;ST.save();refreshPhase(p)})
+.catch(e=>{s.fb={ai:false,err:true,msg:(e&&e.msg)||'ارزیابی هوشمند ناموفق بود'};ST.save();refreshPhase(p)})}
+else{const allOk=cr.every((c,i)=>!!s.c[i]);const outOk=s.out.trim().length>=20;
+s.fb={ai:false,verdict:(allOk&&outOk)?'pass':'needs_work',
+criteria:cr.map((c,i)=>({name:c,status:s.c[i]?'ok':'missing',reason:s.c[i]?'تیک خورده است':'تیک نخورده است'})),
+advice:allOk?(outOk?'خروجی ثبت شده است؛ می‌توانی مرحله را تکمیل کنی.':'معیارها تیک خورده‌اند ولی خروجی ثبت نشده — خروجی یا لینک پروژه را بنویس.'):'معیارهای ناتکمیل را انجام بده و دوباره ارزیابی بگیر.'};
+s.confirm=null;ST.save();refreshPhase(p)}}
+function markDone(p,v){const s=PROG.as[p]||(PROG.as[p]={c:[],out:'',fb:null});
+if(!v){PROG.done[p]=false;s.confirm=null;ST.save();refreshPhase(p);paintProgress();toast('علامت تکمیل این مرحله برداشته شد.');return}
+if(!s.fb){toast('اول «ثبت و دریافت بازخورد» را بزن تا ارزیابی ثبت شود.');return}
+if(s.fb.verdict=='needs_work'&&s.confirm!=p){s.confirm=p;refreshPhase(p);toast('بازخورد کامل نیست. برای تأیید نهایی، دکمه را یک بار دیگر بزن.');return}
+PROG.done[p]=true;s.confirm=null;ST.save();refreshPhase(p);paintProgress();toast('مرحله «'+PH[p-1]+'» تکمیل شد ✓')}
+function refreshPhase(p){const el=document.getElementById('pc'+p);if(!el)return;
+const ai=(AIROAD.key===stKey()&&AIROAD.data&&CH.curPhases)?AIROAD.data.phases[CH.curPhases.indexOf(p)]:null;
+el.innerHTML=phaseBody(p,ai);
+const b=document.getElementById('bdg'+p);if(b){b.textContent=PROG.done[p]?'✓ تکمیل شد':'در حال یادگیری';b.className='chip'+(PROG.done[p]?'':' f')}}
+function progHtml(){const ps=CH.curPhases||[];const n=ps.filter(p=>PROG.done[p]).length;
+const pc=ps.length?Math.round(n/ps.length*100):0;
+return `<div class="card" id="progcard"><h2>📈 پیشرفت یادگیری</h2><div class="bar"><i style="width:${pc}%"></i></div><p class="note">${n} از ${ps.length} مرحله تکمیل شده.</p></div>`}
+function paintProgress(){const el=document.getElementById('progcard');if(el)el.outerHTML=progHtml()}
+/* ---------- نقشه راه ---------- */
+function result(){const s=S[sk],lv=a[0];
+const all=pool();
+const pref=new Set();[[3,{0:'course',1:'video',3:'book'}],[4,{0:'video',1:'doc',2:'book',3:'project'}]].forEach(([qq,m])=>{(a[qq]||[]).forEach(i=>{if(m[i])pref.add(m[i])})});
+(a[9]||[]).forEach(i=>{const m=['book',0,0,'course','doc','project'][i];if(m)pref.add(m)});
+const phases=[[1,2,3,4],[2,3,4],[3,4]][lv];CH.curPhases=phases;CH.shown=new Set();
+const sc=r=>pref.has(r.k)?1:0;
+const ul=(a[0]||0)+1,ls=r=>{const x=RX[r.u]||r;return x.lv==ul?1:0};
+const phHtml=phases.map((p,idx)=>{let L=all.filter(r=>r.p==p&&OK(r)),fb='';
+if(!L.length){L=all.filter(r=>OK(r)&&r.p!=p&&!CH.shown.has(r.u)).sort((x,y)=>sc(y)-sc(x)).slice(0,3);if(L.length)fb='<p class="note">برای این مرحله منبع اختصاصی مطابق انتخاب‌هایت نداشتم؛ نزدیک‌ترین‌ها (مطابق فیلترهایت، از سایر مراحل) آمده است.</p>'}
+if(!L.length){L=[noFa()?R([p,'جستجوی وب: '+s.q+' — شروع',G(s.q+' tutorial'),'search','en',1]):R([p,'جستجوی وب: آموزش '+s.n,G('آموزش '+s.n),'search','fa',1,'ir'])];fb='<p class="note">منبعی مطابق فیلترهایت در کتابخانه نبود؛ با دکمه 💬 (پایین صفحه) می‌توانی از دستیار منابع بیشتری بخواهی.</p>'}
+L.sort((x,y)=>(ls(y)-ls(x))||(sc(y)-sc(x)));L.forEach(r=>CH.shown.add(r.u));
+const exA=CH.extras.filter(e=>e.p==p).map(e=>e.r);exA.forEach(r=>CH.shown.add(r.u));
+const d=['مفاهیم پایه '+s.n+' را یاد بگیر و محیط کار را آماده کن.','با تمرین مداوم مفاهیم را تثبیت کن.','یک پروژه واقعی بساز و منتشر کن.','سراغ مباحث عمیق‌تر، کدها و نمونه‌های حرفه‌ای و جامعه برو.'][p-1];
+return `<div class="card"><div class="ph"><div class="num">${idx+1}</div><div><h2 style="margin:0">${PH[p-1]} <span class="chip${PROG.done[p]?'':' f'}" id="bdg${p}">${PROG.done[p]?'✓ تکمیل شد':'در حال یادگیری'}</span></h2><div class="note">${d}</div></div></div>${fb}<div id="pc${p}">${phaseBody(p,(AIROAD.key===stKey()&&AIROAD.data)?AIROAD.data.phases[idx]:null)}</div><p class="note" style="margin:10px 0 0"><b>🔗 منابع این مرحله:</b></p>${L.map(r=>resA(r)).join('')}${exA.map(r=>resA(r,1)).join('')}</div>`}).join('');
+const noF=noFa(),ex=[],cur=a[9]||[];
+if(cur.includes(2)||(a[4]||[]).includes(0)||(a[3]||[]).includes(1))ex.push(['▶ یوتیوب: '+s.n,'https://www.youtube.com/results?search_query='+E(s.q+' tutorial'),'یوتیوب']);
+if(!noF)ex.push(['▶ یوتیوب فارسی','https://www.youtube.com/results?search_query='+E('آموزش '+s.n),'یوتیوب']);
+if(cur.includes(1)||cur.includes(0)||(a[3]||[]).includes(3)||(a[4]||[]).includes(2))ex.push(['📄 جستجوی PDF و کتاب رایگان (فقط منابع مجاز/آزاد را دانلود کنید)',G(s.q+' free book filetype:pdf open license'),'PDF']);
+if(!noF&&(a[2]!=0||(a[3]||[]).includes(2)||(a[8]||[]).includes(3)))ex.push(['🏫 کلاس‌های حضوری و زنده',G('کلاس حضوری آموزش '+s.n),'کلاس']);
+const exHtml=ex.map(e=>`<a class="res" href="${safeUrl(e[1])}" target="_blank" rel="noopener"><b>${e[0]}</b></a>`).join('')+CH.extras.filter(e=>e.p==0).map(e=>resA(e.r,1)).join('');
+const com=[['Reddit: r/'+s.rd,`https://www.reddit.com/r/${s.rd}/`],['سرورهای Discord مرتبط (Disboard)',`https://disboard.org/search?keyword=${E(s.q)}`]];
+if(!noF)com.push(['گروه‌های تلگرامی مرتبط',G('گروه تلگرام '+s.n+' t.me')]);
+com.push(['پرسش و پاسخ در Stack Overflow','https://stackoverflow.com/questions']);
+if((a[8]||[]).includes(1))com.unshift(['منتور پیدا کن (ADPList)','https://adplist.org/']);
+const GL=[[],[],[['LinkedIn Jobs','https://www.linkedin.com/jobs/']],[],[['پونیشا','https://ponisha.ir/'],['Upwork','https://www.upwork.com/']]],gl=(a[1]||[]).flatMap(i=>GL[i]);
+const sum=Q.map((q,i)=>Array.isArray(a[i])?a[i].map(x=>q[1][x]).join('، '):q[1][a[i]]).filter(Boolean);
+const aiCached=AIROAD.key===stKey()&&AIROAD.data;
+$.innerHTML=`<div class="card hero"><h1>نقشه راه <mark>${s.n}</mark></h1><p>${sum.slice(0,3).map(x=>`<span class="chip">${x}</span>`).join('')}</p></div>
+${profileHtml()}
+${progHtml()}
+<div id="aistatus" class="note" style="text-align:center;margin:4px 0 12px">${aiCached?'✨ این نقشه با هوش مصنوعی شخصی‌سازی شده است.':''}</div>
+<div class="card" style="background:var(--lime);color:var(--on)"><b>💡 نکته هدف:</b> ${(a[1]||[]).map(i=>GOAL[i]).join(' ')||'—'} ${gl.map(g=>`<a class="chip" style="background:var(--card);text-decoration:none" href="${safeUrl(g[1])}" target="_blank" rel="noopener">${g[0]}</a>`).join('')}</div>
+${phHtml}
+${aiCached&&AIROAD.data.note?`<div class="card"><h2>🧭 پیشنهاد ادامه مسیر</h2><p>${esc(AIROAD.data.note)}</p></div>`:''}
+<div class="card"><h2>📚 منابع تکمیلی</h2>${exHtml||'<p class="note">منبع اضافی لازم نیست.</p>'}</div>
+<div class="card" style="background:var(--pur);color:var(--on)"><h2>👥 جامعه یادگیری</h2>${com.map(c=>`<a class="res" style="background:var(--card);color:var(--ink)" href="${safeUrl(c[1])}" target="_blank" rel="noopener"><b>${c[0]}</b></a>`).join('')}</div>
+<div class="opts" style="margin-bottom:84px"><button class="btn p" onclick="start('${sk}')">پاسخ‌ها را دوباره بده</button><button class="btn v" onclick="home()">مهارت دیگر</button><button class="btn" onclick="ST.save();toast('نقشه ذخیره شد ✓')">💾 ذخیره</button></div>`;
+paintAiCtl();paintAiProf();
+document.getElementById('fab').style.display='block';ST.save();scrollTo(0,0)}
+/* ---------- شخصی‌سازی هوشمند نقشه (فقط با سرور + کلید) ---------- */
+async function aiEnhance(){if(AI.mode!='live')return;
+const el=document.getElementById('aistatus');if(!el)return;
+el.innerHTML='<p class="note">✨ در حال شخصی‌سازی نقشه با هوش مصنوعی…</p>';
+try{const d=await AI.task({task:'roadmap',payload:{skillName:S[sk].n,level:a[0],phases:CH.curPhases.map(p=>({id:p,name:PH[p-1]})),profile:buildProfile(),skeleton:CH.curPhases.map(p=>{const s=SKY[sk][p-1];return {name:PH[p-1],topics:s.tp,exercise:s.ex,project:s.pj,criteria:s.cr}})}});
+if(!d||!Array.isArray(d.phases)||d.phases.length!=CH.curPhases.length)throw new Error('ساختار پاسخ نامعتبر بود');
+AIROAD={key:stKey(),data:d};ST.save();
+CH.curPhases.forEach((p,i)=>{const e=document.getElementById('pc'+p);if(e&&d.phases[i])e.innerHTML=phaseBody(p,d.phases[i])});
+el.innerHTML='<p class="note">✨ این نقشه با هوش مصنوعی شخصی‌سازی شده است.</p>'}
+catch(e){el.innerHTML='<p class="note">⚠ '+esc((e&&e.msg)||'شخصی‌سازی هوشمند ناموفق بود — نسخه پایه نمایش داده می‌شود.')+' <button class="opt" onclick="aiEnhance()">تلاش مجدد</button></p>'}}
+/* ---------- دستیار چت (بعد از نقشه راه): درخواست موارد اضافه + گفتگوی آزاد ---------- */
+function openChat(){document.getElementById('chatpanel').classList.add('open');document.getElementById('cback').classList.add('open');
+if(!CH.opened){CH.opened=true;PHLOG=[];pbot('سلام دوباره! 👋 نقشه راهت آماده است. چی کم داشتی؟ از من بخواه:');pmenu()}}
+function closeChat(){const p=document.getElementById('chatpanel'),b=document.getElementById('cback');if(p)p.classList.remove('open');if(b)b.classList.remove('open')}
+function pbot(html){PHLOG.push({w:'b',html});ppaint()}
+function pme(t){PHLOG.push({w:'m',t});ppaint()}
+function ppaint(){const l=document.getElementById('plog');if(!l)return;l.innerHTML=PHLOG.map(m=>m.w=='b'?`<div class="msg bot">${m.html}</div>`:`<div class="msg me">${esc(m.t)}</div>`).join('');l.scrollTop=l.scrollHeight}
+function askKey(e){if(e.key=='Enter')sendChat()}
+function verifiedResourceNames(){try{return pool().filter(r=>OK(r)).slice(0,12).map(r=>r.t)}catch(e){return[]}}
+function sendChat(){const inp=document.getElementById('askin');if(!inp)return;
+const q=inp.value.trim().slice(0,2000);if(!q)return;inp.value='';CH.draft='';
+pme(q);CH.hist=CH.hist||[];CH.hist.push({role:'user',content:q});
+if(AI.mode!='live'){pbot('⚠ حالت آزمایشی: پاسخ گفتگویی آزاد نیاز به اتصال به مدل دارد و فعال نیست. از دکمه‌های درخواست زیر استفاده کن، یا سرور را با کلید API اجرا کن (README → راهنمای اتصال).');pmenu();return}
+PHLOG.push({w:'b',html:'<p class="note">🤖 در حال نوشتن پاسخ…</p>'});ppaint();
+AI.task({task:'chat',payload:{skillName:S[sk].n,level:a[0],phaseName:PH[(CH.curPhases[0]||1)-1],resources:verifiedResourceNames(),history:CH.hist.slice(-6),question:q}})
+.then(d=>{CH.hist.push({role:'assistant',content:d.reply||''});if(CH.hist.length>12)CH.hist=CH.hist.slice(-12);
+PHLOG.pop();pbot(esc(d.reply||'پاسخی دریافت نشد.'));pmenu()})
+.catch(e=>{PHLOG.pop();pbot('⚠ '+((e&&e.msg)?esc(e.msg):'ارتباط با مدل برقرار نشد.')+' <button class="opt" onclick="pmenu()">بازگشت به منو</button>')})}
+function pmenu(){const M=[['📚 منابع بیشتر برای یک مرحله','morePhase'],['🇮🇷 منابع فارسی بیشتر','moreFa'],['🆓 منابع رایگان بیشتر','moreFree'],['📄 کتاب و PDF رایگان','morePdf'],['▶ ویدیو و یوتیوب بیشتر','moreVid'],['🎯 تمرین و پروژه بیشتر','morePrj'],['🏫 کلاس حضوری و منتور','moreCls'],['✏ اصلاح یک پاسخ','fixAns'],['🔄 نقشه از اول','restart']];
+document.getElementById('pctl').innerHTML='<div class="askrow"><input id="askin" placeholder="سؤال آزادت را بنویس…" value="'+esc(CH.draft||'')+'" oninput="CH.draft=this.value" onkeydown="askKey(event)"><button class="add" onclick="sendChat()">بفرست</button></div>'+M.map(m=>`<button class="opt" onclick="${m[1]}()">${m[0]}</button>`).join('')}
+function offer(r,p){CH.pool.push({r:r,p:p,added:false});const i=CH.pool.length-1;const x=RX[r.u]||r;
+return `<div class="addrow"><a class="res" href="${safeUrl(r.u)}" target="_blank" rel="noopener" title="${esc(x.d||r.t)}"><b>${esc(r.t)}</b> <span class="chip">${KT[r.k]||'جستجو'}</span><span class="chip f">${r.f?'رایگان':'پولی'}</span><span class="chip l">${r.l=='fa'?'فارسی':'English'}</span>${x.pv?`<span class="chip pv">${esc(x.pv)}</span>`:''}<span class="rdesc">${esc(x.d||'')}</span><small>${du(r.u)}${x.v?' · بررسی: '+(x.v=='زنده'?'جستجوی زنده':x.v):''}</small></a><button class="add" id="add${i}" onclick="addRes(${i})">➕</button></div>`}
+function addRes(i){const it=CH.pool[i];if(!it||it.added)return;it.added=true;CH.extras.push({p:it.p,r:it.r});
+const b=document.getElementById('add'+i);if(b){b.textContent='✓';b.disabled=true}
+pbot('اضافه شد ✅ '+(it.p?'به «'+PH[it.p-1]+'»':'به منابع تکمیلی')+'.');result()}
+function morePhase(){pme('📚 منابع بیشتر برای یک مرحله');pbot('کدام مرحله؟');
+document.getElementById('pctl').innerHTML=CH.curPhases.map((p,i)=>`<button class="opt" onclick="pickPhase(${p})">مرحله ${i+1}: ${PH[p-1]}</button>`).join('')}
+function pickPhase(p){pme('مرحله '+(CH.curPhases.indexOf(p)+1));const s=S[sk];
+const cand=pool().filter(r=>r.p==p&&OK(r)&&!CH.shown.has(r.u));
+if(cand.length){pbot('این‌ها برای «'+PH[p-1]+'» هنوز در نقشه‌ات نیستند — با ➕ اضافه‌شان کن:');pbot(cand.slice(0,6).map(r=>offer(r,p)).join(''))}
+else{const kw=['beginner tutorial','practice exercises','project ideas','advanced tutorial'][p-1];
+pbot('برای این مرحله همه منابع مطابق انتخاب‌هایت را در نقشه‌ات گذاشته بودم. این جستجوی هدفمند کمکت می‌کند:');
+pbot(noFa()?offer(R([p,'جستجوی وب: '+s.n+' — '+kw,G(s.q+' '+kw),'search','en',1]),p):offer(R([p,'جستجوی وب: آموزش '+s.n,G('آموزش '+s.n),'search','fa',1,'ir']),p))}
+pmenu()}
+function moreFa(){pme('🇮🇷 منابع فارسی بیشتر');const s=S[sk];
+const cand=pool().filter(r=>r.l=='fa'&&!CH.shown.has(r.u));
+let html=cand.slice(0,6).map(r=>offer(r,0)).join('');html+=offer(R([0,'جستجوی دوره فارسی در مکتب‌خونه',G('site:maktabkhooneh.org '+s.n),'search','fa',0,'ir']),0);
+pbot(cand.length?'منابع فارسی که هنوز در نقشه‌ات نیستند:':'در کتابخانه‌ام منبع فارسی تازه‌ای نیست؛ این جستجوها کمکت می‌کند:');pbot(html);pmenu()}
+function moreFree(){pme('🆓 منابع رایگان بیشتر');const s=S[sk];
+const cand=pool().filter(r=>r.f==1&&OK(r)&&!CH.shown.has(r.u));
+let html=cand.slice(0,6).map(r=>offer(r,0)).join('');html+=offer(R([0,'یوتیوب (رایگان): '+s.q,'https://www.youtube.com/results?search_query='+E(s.q+' tutorial'),'video','en',1]),0);
+pbot(cand.length?'منابع رایگان باقی‌مانده (مطابق انتخاب زبان/خاستگاهت):':'منبع رایگان تازه‌ای مطابق فیلترهایت نیست؛ این‌ها را ببین:');pbot(html);pmenu()}
+function morePdf(){pme('📄 کتاب و PDF رایگان');const s=S[sk];
+const cand=pool().filter(r=>(r.k=='book'||r.k=='doc')&&OK(r)&&!CH.shown.has(r.u));
+let html=cand.slice(0,6).map(r=>offer(r,0)).join('');html+=offer(R([0,'جستجوی PDF و کتاب رایگان (فقط منابع مجاز/آزاد را دانلود کن)',G(s.q+' free book filetype:pdf open license'),'search','en',1]),0);
+pbot('کتاب‌ها و مستندات باقی‌مانده + جستجوی PDF قانونی:');pbot(html);pmenu()}
+function moreVid(){pme('▶ ویدیو و یوتیوب بیشتر');const s=S[sk];
+const cand=pool().filter(r=>r.k=='video'&&OK(r)&&!CH.shown.has(r.u));
+let html=cand.slice(0,6).map(r=>offer(r,0)).join('');html+=offer(R([0,'یوتیوب (انگلیسی): '+s.q,'https://www.youtube.com/results?search_query='+E(s.q+' tutorial'),'video','en',1]),0);
+if(!noFa())html+=offer(R([0,'یوتیوب (فارسی): آموزش '+s.n,'https://www.youtube.com/results?search_query='+E('آموزش '+s.n),'video','fa',1,'ir']),0);
+pbot('ویدیوهای باقی‌مانده + جستجوی یوتیوب:');pbot(html);pmenu()}
+function morePrj(){pme('🎯 تمرین و پروژه بیشتر');const s=S[sk],topic=s.q.replace(/[ +]+/g,'-');
+pbot('سه ایده تمرینی برای «'+s.n+'»:\n۱) یک پروژه کوچک را از صفر بساز و در گیت‌هاب منتشر کن.\n۲) کار یک نفر دیگر را بخوان و از نو بازسازی‌اش کن.\n۳) محدودیت بگذار: همان پروژه را با ابزار تازه‌تر یا در زمان کمتر بساز.');
+const cand=pool().filter(r=>r.k=='project'&&OK(r)&&!CH.shown.has(r.u));
+let html=cand.slice(0,6).map(r=>offer(r,0)).join('');html+=offer(R([0,'ایده پروژه در GitHub Topics','https://github.com/topics/'+topic,'project','en',1]),0);
+pbot('منابع پروژه‌محور باقی‌مانده:');pbot(html);pmenu()}
+function moreCls(){pme('🏫 کلاس حضوری و منتور');const s=S[sk];
+let html=offer(R([0,'منتور رایگان پیدا کن (ADPList)','https://adplist.org/','search','en',1]),0);
+if(!noFa())html+=offer(R([0,'جستجوی کلاس حضوری و زنده: '+s.n,G('کلاس حضوری آموزش '+s.n),'search','fa',1,'ir']),0);
+pbot('برای پشتیبانی انسانی:');pbot(html);pmenu()}
+function fixAns(){pme('✏ اصلاح یک پاسخ');pbot('کدام سؤال را عوض کنیم؟');
+document.getElementById('pctl').innerHTML=Q.map((q,i)=>`<button class="opt" onclick="gotoQ(${i})">سؤال ${i+1}</button>`).join('')}
+function restart(){pme('🔄 نقشه از اول');closeChat();CH.opened=false;PHLOG=[];start(sk)}
+/* ---------- درباره پروژه ---------- */
+function about(){$.innerHTML=`<div class="card hero"><h1>درباره <mark>HowTo</mark></h1><p>سامانه نقشه راه یادگیری مهارت‌ها</p></div>
+<div class="card"><h2>چطور کار می‌کند؟</h2><ul class="tlist"><li>انتخاب مهارت از ۱۵ مهارت در ۴ دسته</li><li>مصاحبه ۱۰ سؤالی و ساخت پروفایل آموزشی</li><li>نقشه راه مرحله‌به‌مرحله با موضوعات، تمرین، پروژه و معیار ارزیابی</li><li>منابع وریفای‌شده با فیلتر زبان/خاستگاه/هزینه</li><li>ارزیابی هر مرحله و ثبت پیشرفت (ذخیره در مرورگر)</li></ul></div>
+<div class="card"><h2>نقش هوش مصنوعی</h2><p>${AI.mode=='live'?'🤖 متصل به مدل: '+esc((AI.info&&AI.info.model)||''):'⚠ حالت آزمایشی: بدون اتصال به مدل. تحلیل‌ها قاعده‌محورند و برچسب‌گذاری شده‌اند. برای فعال‌سازی AI، سرور را با کلید API اجرا کن (README).'}</p><p class="note">خروجی مدل همیشه اعتبارسنجی ساختاری می‌شود؛ مدل هیچ لینکی تولید نمی‌کند و منابع فقط از فهرست وریفای‌شده می‌آیند.</p></div>
+<div class="card"><h2>فناوری</h2><p class="note">فرانت‌اند تک‌فایلی بدون build (HTML/CSS/JS خالص) · سرور سبک Node.js بدون وابستگی · ذخیره‌سازی localStorage · فونت وزیرمتن</p></div>
+<div class="opts"><button class="btn p" onclick="home()">بازگشت</button></div>`;scrollTo(0,0)}
+AI.init();
+if(ST.ok){const b=document.getElementById('wipebtn');if(b)b.style.display='inline-block'}
+home();
+</script>
+<style>
+.op-watermark{position:fixed;bottom:8px;right:12px;z-index:999999;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;font-weight:600;text-decoration:none;color:#fff;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:999px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.op-watermark:hover{background:rgba(0,0,0,.8);color:#fff}
+@media print{.op-watermark{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><a href="https://www.getonepress.com/slides" target="_blank" rel="noopener" class="op-watermark">Made by Presley →</a></body>
+</html>
